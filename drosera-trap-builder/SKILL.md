@@ -14,6 +14,18 @@ Use this skill to design and implement review-ready Drosera traps. Treat trap wo
 3. Read [references/review-rubric.md](references/review-rubric.md) before judging whether a trap is PoC, production-like, or production-grade.
 4. Read [references/testing-checklist.md](references/testing-checklist.md) before writing or reviewing Foundry tests.
 
+Bundled Drosera MCP files live under [references/drosera-mcp-server](references/drosera-mcp-server). Use that directory as the local copy of the Drosera MCP server data when a live MCP server is unavailable.
+
+Key bundled MCP paths:
+
+- [references/drosera-mcp-server/README.md](references/drosera-mcp-server/README.md): upstream MCP server overview.
+- [references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/server/simple_main.rs](references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/server/simple_main.rs): resource URI behavior.
+- [references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/index.json](references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/index.json): context index.
+- [references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/prompts](references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/prompts): MCP trap-generation prompts.
+- [references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/drosera-context](references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/drosera-context): Drosera docs snapshot.
+- [references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/trap-examples](references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/trap-examples): bundled trap examples.
+- [references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/protocols](references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/protocols): bundled protocol data and ABIs.
+
 ## Required Workflow
 
 Use this order for every trap:

@@ -1,8 +1,21 @@
 # Drosera MCP Resource Map
 
-Source inspected: `/home/sudodave/drosera-mcp-server`, refreshed from `https://github.com/drosera-network/drosera-mcp-server` at commit `bfc5ddd2b6b096522088645af0dc0b6c433315b8`.
+Bundled source: `references/drosera-mcp-server`, extracted from `https://github.com/drosera-network/drosera-mcp-server` at commit `bfc5ddd2b6b096522088645af0dc0b6c433315b8`.
+
+Use the bundled copy as community-portable MCP context. Do not rely on machine-specific absolute paths.
 
 The MCP server is a Rust stdio server under `mcp-server-example/mcp-trap-generator`. It exposes resources, not tools. `tools/list` returns an empty list; `tools/call` returns "No tools available - use resources instead".
+
+Primary bundled paths:
+
+- `references/drosera-mcp-server/README.md`
+- `references/drosera-mcp-server/LICENSE`
+- `references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/server/simple_main.rs`
+- `references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/index.json`
+- `references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/prompts/`
+- `references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/drosera-context/`
+- `references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/trap-examples/`
+- `references/drosera-mcp-server/mcp-server-example/mcp-trap-generator/src/data/protocols/`
 
 ## Resource Types
 
@@ -48,7 +61,7 @@ Historical exploit examples:
 - `olympus-dao`
 - `prisma`
 
-The local clone also had an untracked `abnormal-token-mint-detector-trap` example. Treat untracked MCP data as local context only; do not assume it is upstream official unless verified.
+Only upstream-tracked MCP files are bundled. If another local MCP checkout contains extra untracked examples, treat them as local context only; do not assume they are upstream official unless verified.
 
 ## Protocol Data
 
