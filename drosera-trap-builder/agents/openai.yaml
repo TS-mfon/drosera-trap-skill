@@ -1,0 +1,4 @@
+interface:
+  display_name: "Drosera Trap Builder"
+  short_description: "Build review-ready Drosera security traps"
+  default_prompt: "Use $drosera-trap-builder to design and validate a review-ready Drosera trap for my protocol invariant."
