@@ -7,6 +7,8 @@ description: Build, review, test, and harden Drosera Network traps. Use when cre
 
 Use this skill to design and implement review-ready Drosera traps. Treat trap work as security engineering, not demo generation.
 
+Default to the full loop: build the trap, review it against the bundled Drosera and Bjorn-style guidance, fix weaknesses, run tests, and dryrun with the Drosera CLI when `drosera` and a usable `drosera.toml` are available.
+
 ## Start Here
 
 1. Read [references/mcp-resource-map.md](references/mcp-resource-map.md) when you need official Drosera MCP context, docs, examples, protocol data, or resource URI behavior.
@@ -45,7 +47,22 @@ Use this order for every trap:
 13. Make responses idempotent and prove mitigation took effect.
 14. Build realistic mocks that reproduce protocol roles, state transitions, events, attack path, and emergency response.
 15. Test healthy, warning-only, exploit, malformed-data, boundary, authorization, replay, and containment paths.
-16. Write honest README/deployment notes that state assumptions, limits, configured addresses, and whether the trap can only contain follow-on damage.
+16. Review the completed trap against [references/review-rubric.md](references/review-rubric.md) and list concrete weaknesses.
+17. Fix every material weakness found in review before calling the trap done.
+18. Re-run build and tests after fixes.
+19. If the Drosera CLI is available, run `drosera dryrun` from the trap project when a real or local `drosera.toml` is configured. If the CLI or config is unavailable, report exactly what is missing and how to run the dryrun later.
+20. Write honest README/deployment notes that state assumptions, limits, configured addresses, and whether the trap can only contain follow-on damage.
+
+## Mandatory Completion Loop
+
+Do not stop after generating a first draft. For every trap build or major edit:
+
+1. Build: implement the trap, response contract, mocks, config template, and docs.
+2. Review: score the result against invariant quality, `collect()` quality, `shouldRespond()` safety, response safety, testing depth, and deployment readiness.
+3. Fix: patch weak areas found during review.
+4. Test: run Foundry build/tests and targeted adversarial tests.
+5. Dryrun: run `drosera dryrun` when the CLI and config are available.
+6. Report: summarize remaining limitations only after the fixes and verification attempts.
 
 ## Hard Rules
 

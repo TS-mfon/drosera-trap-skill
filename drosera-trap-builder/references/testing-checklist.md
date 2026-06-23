@@ -130,6 +130,36 @@ forge install foundry-rs/forge-std
 
 Some Foundry versions in this environment do not accept `forge install --no-commit`.
 
+## Drosera CLI Dryrun
+
+Use Drosera CLI dryrun as part of the default completion loop when available.
+
+First check whether the CLI exists:
+
+```bash
+which drosera
+drosera --help
+```
+
+Run dryrun from the trap project directory only after `drosera.toml` is present and configured for the intended RPC, chain, trap path, response contract, response function, and `block_sample_size`.
+
+```bash
+drosera dryrun
+drosera dryrun --block-number <block_number>
+```
+
+Dryrun behavior from the bundled Drosera docs:
+
+- It fetches the latest `block_sample_size` blocks from `ethereum_rpc` in `drosera.toml`.
+- It calls `collect()` for each sampled block.
+- It passes the collected outputs into `shouldRespond`.
+- It reports whether the configured response would execute.
+- It does not actually execute the `response_function`.
+
+If `drosera` is unavailable, do not silently skip dryrun. Report that the CLI is missing and include the command the user should run after installing it.
+
+If `drosera.toml` is only a template, do not fake a dryrun. Report which fields must be configured first.
+
 ## Deployment Config Tests
 
 Validate `drosera.toml.example` or real `drosera.toml`:
